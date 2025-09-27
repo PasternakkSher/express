@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    container_name: file_service_app
+    env_file:
+      - .env
+    ports:
+      - 127.0.0.1:${PORT}:3000
+    depends_on:
+      - mysql
+    volumes:
+      - ./uploads:/usr/src/app/uploads
+  mysql:
+    image: mysql:8
+    container_name: file_service_db
+    env_file:
+      - .env
+    environment:
+      MYSQL_ROOT_USER: ${DB_USER}
+      MYSQL_ROOT_PASSWORD: ${DB_PASS}
+      MYSQL_DATABASE: ${DB_NAME}
+    ports:
+      - 127.0.0.1:${DB_PORT}:3306
+    volumes:
+      - db_data:/var/lib/mysql
+volumes:
+  db_data:
